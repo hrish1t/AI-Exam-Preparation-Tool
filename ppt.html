@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Exam Preparation Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .presentation {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .slide {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .slide:hover {
+            transform: translateY(-5px);
+        }
+        
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed, #ec4899);
+        }
+        
+        .title-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+            color: white;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .title-slide h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .title-slide .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .ai-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        
+        h2 {
+            color: #4f46e5;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #ec4899);
+            border-radius: 2px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #4f46e5;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            color: #1e293b;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .highlight-points {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+        
+        .highlight-points h3 {
+            color: #92400e;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .point {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .point:hover {
+            transform: scale(1.05);
+        }
+        
+        .point-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .point-text {
+            color: #92400e;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .differentiator {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            border: 3px solid #22c55e;
+        }
+        
+        .differentiator h3 {
+            color: #15803d;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .differentiator p {
+            color: #166534;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-slide {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-slide h2 {
+            color: white;
+        }
+        
+        .cta-slide h2::after {
+            background: linear-gradient(90deg, #ec4899, #f59e0b);
+        }
+        
+        .cta-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ec4899, #f59e0b);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ec4899;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 30px;
+            }
+            
+            .title-slide h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Title Slide -->
+        <div class="slide title-slide">
+            <div class="ai-icon">🧠</div>
+            <h1>AI-Powered Exam Preparation</h1>
+            <p class="subtitle">Smart • Interactive • Personalized</p>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">🎯</div>
+                    <div class="stat-label">Targeted Learning</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">⚡</div>
+                    <div class="stat-label">Adaptive AI</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">🚀</div>
+                    <div class="stat-label">Faster Results</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem Statement -->
+        <div class="slide">
+            <h2>The Challenge</h2>
+            <div class="highlight-points">
+                <h3>Traditional Exam Prep is Broken</h3>
+                <div class="points-grid">
+                    <div class="point">
+                        <div class="point-icon">😰</div>
+                        <div class="point-text">One-size-fits-all approach creates stress</div>
+                    </div>
+                    <div class="point">
+                        <div class="point-icon">📚</div>
+                        <div class="point-text">Generic materials lack exam specificity</div>
+                    </div>
+                    <div class="point">
+                        <div class="point-icon">⏰</div>
+                        <div class="point-text">Students waste time on irrelevant content</div>
+                    </div>
+                    <div class="point">
+                        <div class="point-icon">📊</div>
+                        <div class="point-text">No personalized progress tracking</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Solution -->
+        <div class="slide">
+            <h2>Our AI-Powered Solution</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Driven Practice</h3>
+                    <p>Subject-wise questions intelligently tailored to your current understanding level and learning pace</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Adaptive Difficulty</h3>
+                    <p>Dynamic question difficulty that evolves with your progress, ensuring optimal challenge without overwhelm</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Exam-Specific Prep</h3>
+                    <p>Choose your target examination and get content precisely aligned to maximize your success rate</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Intuitive Interface</h3>
+                    <p>User-friendly design that keeps you engaged, focused, and motivated throughout your learning journey</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Benefits -->
+        <div class="slide">
+            <h2>Why Students Love Our Platform</h2>
+            <div class="highlight-points">
+                <h3>🌟 Key Benefits</h3>
+                <div class="points-grid">
+                    <div class="point">
+                        <div class="point-icon">⚡</div>
+                        <div class="point-text">Learn at your own pace with personalized difficulty</div>
+                    </div>
+                    <div class="point">
+                        <div class="point-icon">🎯</div>
+                        <div class="point-text">Focus only on what matters for YOUR exam</div>
+                    </div>
+                    <div class="point">
+                        <div class="point-icon">📱</div>
+                        <div class="point-text">Seamless experience across all devices</div>
+                    </div>
+                    <div class="point">
+                        <div class="point-icon">🏆</div>
+                        <div class="point-text">Track progress and celebrate achievements</div>
+                    </div>
+                    <div class="point">
+                        <div class="point-icon">💡</div>
+                        <div class="point-text">Interactive learning keeps you engaged</div>
+                    </div>
+                    <div class="point">
+                        <div class="point-icon">🔄</div>
+                        <div class="point-text">Continuous adaptation to your learning style</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- What Makes Us Different -->
+        <div class="slide">
+            <h2>Our Competitive Edge</h2>
+            <div class="differentiator">
+                <h3>🚀 Exam-Specific Dataset Excellence</h3>
+                <p>Our proprietary dataset is meticulously crafted around individual examinations, ensuring <strong>higher accuracy</strong>, <strong>more relevant practice</strong>, and <strong>significantly improved performance</strong>. While others offer generic content, we deliver precision-targeted preparation that actually works.</p>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Precision Targeting</h3>
+                        <p>Questions mapped to specific exam patterns and requirements</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Data-Driven Insights</h3>
+                        <p>Analytics that show exactly where you need to improve</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔬</div>
+                        <h3>Proven Methodology</h3>
+                        <p>Scientifically designed learning paths for optimal retention</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="slide cta-slide">
+            <h2>Ready to Transform Your Exam Prep?</h2>
+            <div class="cta-content">
+                <p>Join thousands of students who are already experiencing smarter, more effective exam preparation</p>
+                <p><strong>Whether you're tackling competitive entrance tests or strengthening core skills, we support your journey every step of the way.</strong></p>
+                <br>
+                <a href="#" class="cta-button">Start Your Smart Learning Journey</a>
+            </div>
+            
+            <div class="stats" style="margin-top: 40px;">
+                <div class="stat">
+                    <div class="stat-number">🎓</div>
+                    <div class="stat-label">Smarter Learning</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">📈</div>
+                    <div class="stat-label">Better Results</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">💪</div>
+                    <div class="stat-label">Confident Students</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            slides.forEach(slide => {
+                slide.style.opacity = '0';
+                slide.style.transform = 'translateY(30px)';
+                slide.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(slide);
+            });
+            
+            // Add click interactions to feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-10px) scale(1)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
